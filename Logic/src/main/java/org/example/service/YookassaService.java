@@ -8,16 +8,13 @@ import lombok.extern.slf4j.Slf4j;
 import me.dynomake.yookassa.Yookassa;
 import me.dynomake.yookassa.model.Amount;
 import me.dynomake.yookassa.model.Confirmation;
+import me.dynomake.yookassa.model.Payment;
+import me.dynomake.yookassa.model.request.PaymentRequest;
 import org.example.dto.NewPaymentDto;
 import org.example.entity.primary.Booking;
-import me.dynomake.yookassa.model.Payment;
-import org.example.entity.secondary.Offer;
-import org.example.repository.secondary.OfferRepository;
-import org.example.service.TransactionService.PaymentTransactionService;
 import org.quartz.*;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Service;
-import me.dynomake.yookassa.model.request.PaymentRequest;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -30,7 +27,15 @@ public class YookassaService {
     private final Scheduler scheduler;
     @Resource(name = "eis/YookassaConnectionFactory")
     private ConnectionFactory yookassaConnectionFactory;
+
+
     private final ApplicationContext applicationContext;
+    @SneakyThrows
+    public Payment getPayment(UUID uuid) {
+        Yookassa yookassa = (Yookassa) yookassaConnectionFactory.getConnection();
+        return yookassa.getPayment(uuid);
+    }
+
 
     @SneakyThrows
     public NewPaymentDto createNewPaymentForOffer(Booking booking ) {
@@ -69,6 +74,7 @@ public class YookassaService {
                 .usingJobData(jobDataMap)
                 .build();
 
+
         Trigger trigger = TriggerBuilder.newTrigger()
                 .withIdentity("paymentPollingTrigger_" + newPayment.getPaymentId())
                 .startNow()
@@ -85,6 +91,5 @@ public class YookassaService {
         Payment payment = yookassa.getPayment(UUID.fromString(paymentId.toString()));
         return payment.getStatus();
     }
-
 
 }

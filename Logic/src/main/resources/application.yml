@@ -16,6 +16,7 @@ spring:
     password: 4Xb2gijcYKqkn0xt
     driver-class-name: org.postgresql.Driver
 
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -34,3 +35,23 @@ logging:
 
 stomp:
   uri: "tcp://localhost:61613"
+
+yookassa:
+  shopId: 1160059
+  shopKey: test_HtbtKT4ti2YZUokRwfmqImc9FpUV7F2Jp9IenOOWfKs
+
+
+camunda:
+  bpm:
+    process-engine-name: default
+    database:
+      schema-update: true
+
+    admin-user:
+      id: admin2
+      password: admin2
+
+    generic-properties:
+      properties:
+        enforceHistoryTimeToLive: false
+

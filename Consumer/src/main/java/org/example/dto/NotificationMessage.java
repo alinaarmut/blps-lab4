@@ -1,8 +1,8 @@
 package org.example.dto;
 
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.example.entity.enums_status.NotificationStatus;
 
 import java.io.Serializable;
 
@@ -14,4 +14,6 @@ public class NotificationMessage implements Serializable {
     private Long hostId;
     private String title;
     private String description;
+    private NotificationStatus status;
+
 }

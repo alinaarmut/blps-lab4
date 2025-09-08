@@ -1,0 +1,33 @@
+{
+  "components": [
+    {
+      "label": "Оплатить?",
+      "values": [
+        {
+          "label": "Да",
+          "value": "true"
+        },
+        {
+          "label": "Нет",
+          "value": "false"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0h7drkp",
+        "columns": null
+      },
+      "id": "Field_1212bao",
+      "key": "select_mavg2n"
+    }
+  ],
+  "type": "default",
+  "id": "Form_buttonPay",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.38.1"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.23.0",
+  "schemaVersion": 19
+}

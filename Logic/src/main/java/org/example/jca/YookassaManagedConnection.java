@@ -1,9 +1,12 @@
 package org.example.jca;
 
 import jakarta.resource.ResourceException;
+import jakarta.resource.spi.ConnectionEventListener;
+import jakarta.resource.spi.ConnectionRequestInfo;
+import jakarta.resource.spi.ManagedConnection;
+import jakarta.resource.spi.ManagedConnectionMetaData;
 import jakarta.resource.spi.*;
 import lombok.RequiredArgsConstructor;
-import me.dynomake.yookassa.Yookassa;
 
 import javax.security.auth.Subject;
 import javax.transaction.xa.XAResource;

@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "label": "Введите id жилья",
+      "type": "number",
+      "layout": {
+        "row": "Row_0cuxdnq",
+        "columns": null
+      },
+      "id": "Field_1yjh12e",
+      "key": "number_336ws9",
+      "validate": {
+        "required": false
+      }
+    }
+  ],
+  "type": "default",
+  "id": "bookingId",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.38.1"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.23.0",
+  "schemaVersion": 19
+}

@@ -13,7 +13,7 @@ import org.example.entity.primary.Booking;
 import org.example.entity.secondary.Offer;
 import org.example.repository.primary.BookingRepository;
 import org.example.repository.secondary.OfferRepository;
-import org.example.service.YookassaService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -27,6 +27,7 @@ import java.time.LocalDateTime;
 @Service
 @RequiredArgsConstructor
 public class OfferTransactionService {
+
     private final EntityManagerFactory primaryEntityManagerFactory;
     @Setter(onMethod_ = {@Autowired, @Qualifier("secondaryEntityManagerFactory")})
     private EntityManagerFactory secondaryEntityManagerFactory;
@@ -34,84 +35,46 @@ public class OfferTransactionService {
     private final OfferRepository offerRepository;
     private final BookingRepository bookingRepository;
 
-    public void acceptOffer(Long offerId) throws Exception {
 
-        TransactionStatus status = transactionManager.getTransaction(new DefaultTransactionDefinition());
-        EntityManager primaryEm = primaryEntityManagerFactory.createEntityManager();
-        EntityManager secondaryEm = secondaryEntityManagerFactory.createEntityManager();
+    public void acceptOffer(Long offerId) {
+        Offer offer = offerRepository.findById(offerId)
+                .orElseThrow(() -> new IllegalStateException("Оффер не найден"));
 
-        try {
-
-            primaryEm.joinTransaction();
-            secondaryEm.joinTransaction();
-            Offer offer = secondaryEm.find(Offer.class, offerId);
-            log.info(String.valueOf(offer));
-            if (offer == null) {
-                throw new IllegalStateException("Оффер не найден");
-            }
-            if (offer.getStatus() != OfferStatus.SENT) {
-                throw new Exception("Оффер должен быть в статусе SENT, чтобы его принять");
-            }
-            offer.setStatus(OfferStatus.CONFIRMED);
-            offer.setConfirmedAt(LocalDateTime.now());
-
-            Long bookingId = offer.getBookingId();
-            Booking bookingRequest = bookingRepository.findById(bookingId)
-                    .orElseThrow(() -> new RuntimeException("Booking not found"));
-            bookingRequest.setBookingStatus(BookingStatus.CONFIRMED);
-
-
-            transactionManager.commit(status);
-
-        } catch (Exception e) {
-            if (!status.isCompleted()) {
-                transactionManager.rollback(status);
-            }
-            throw e;
-        } finally {
-            primaryEm.close();
-            secondaryEm.close();
+        if (offer.getStatus() != OfferStatus.SENT) {
+            throw new IllegalStateException("Оффер должен быть в статусе SENT, чтобы его принять");
         }
+
+        offer.setStatus(OfferStatus.CONFIRMED);
+        offer.setConfirmedAt(LocalDateTime.now());
+        offerRepository.save(offer);
+
+        Booking bookingRequest = bookingRepository.findById(offer.getBookingId())
+                .orElseThrow(() -> new RuntimeException("Booking not found"));
+        bookingRequest.setBookingStatus(BookingStatus.CONFIRMED);
+        bookingRepository.save(bookingRequest);
+
+        log.info("✅ Offer {} подтверждён, Booking {} обновлён", offerId, offer.getBookingId());
     }
 
 
     public void rejectOffer(Long offerId) throws Exception {
 
-        TransactionStatus status = transactionManager.getTransaction(new DefaultTransactionDefinition());
-        EntityManager primaryEm = primaryEntityManagerFactory.createEntityManager();
-        EntityManager secondaryEm = secondaryEntityManagerFactory.createEntityManager();
+        // secondary DB
+        Offer offer = offerRepository.findById(offerId)
+                .orElseThrow(() -> new IllegalStateException("Оффер не найден"));
 
-        try {
+        offer.setStatus(OfferStatus.REJECTED);
+        offerRepository.save(offer);
 
-            primaryEm.joinTransaction();
-            secondaryEm.joinTransaction();
-            Offer offer = secondaryEm.find(Offer.class, offerId);
-            log.info(String.valueOf(offer));
+        // primary DB
+        Booking bookingRequest = bookingRepository.findById(offer.getBookingId())
+                .orElseThrow(() -> new RuntimeException("Booking not found"));
+        bookingRequest.setBookingStatus(BookingStatus.REJECTED);
+        bookingRepository.save(bookingRequest);
 
-            if (offer == null) {
-                throw new Exception("Оффер не найден");
-            }
-            offer.setStatus(OfferStatus.REJECTED);
-
-
-
-            log.info("Offer после merge: {}", secondaryEm.find(Offer.class, offerId));
-            Long bookingId = offer.getBookingId();
-            Booking bookingRequest = bookingRepository.findById(bookingId)
-                    .orElseThrow(() -> new RuntimeException("Booking not found"));
-            bookingRequest.setBookingStatus(BookingStatus.REJECTED);
-
-            log.info("Booking после merge: {}", primaryEm.find(Booking.class, offer.getBookingId()));
-            transactionManager.commit(status);
-            log.info("Transaction committed");
-        } catch (Exception e) {
-            if (!status.isCompleted()) {
-                transactionManager.rollback(status);
-            }
-            throw e;
-        } finally {
-            primaryEm.close();
-            secondaryEm.close();
-        }
+        log.info("❌ Offer {} отклонён в secondary DB, Booking {} обновлён в primary DB",
+                offerId, offer.getBookingId());
     }
+
+
 }

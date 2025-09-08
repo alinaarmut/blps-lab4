@@ -1,6 +1,7 @@
 package org.example.repository.primary;
 
 import org.example.entity.primary.Ad;
+import org.example.entity.secondary.Offer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

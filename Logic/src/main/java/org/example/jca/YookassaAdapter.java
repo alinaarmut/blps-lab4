@@ -2,7 +2,10 @@ package org.example.jca;
 
 
 import jakarta.resource.ResourceException;
-import jakarta.resource.spi.*;
+import jakarta.resource.spi.ActivationSpec;
+import jakarta.resource.spi.BootstrapContext;
+import jakarta.resource.spi.Connector;
+import jakarta.resource.spi.ResourceAdapter;
 import jakarta.resource.spi.endpoint.MessageEndpointFactory;
 
 import javax.transaction.xa.XAResource;

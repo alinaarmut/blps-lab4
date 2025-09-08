@@ -1,0 +1,27 @@
+{
+  "components": [
+    {
+      "label": "Подтвердить оффер?",
+      "values": [
+        {
+          "value": "true",
+          "label": "да"
+        },
+        {
+          "label": "нет",
+          "value": "false"
+        }
+      ],
+      "type": "select",
+      "id": "Field_1o2sj8a",
+      "key": "decision"
+    }
+  ],
+  "schemaVersion": 19,
+  "type": "default",
+  "id": "Form_14zy4bp",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.38.1"
+  }
+}

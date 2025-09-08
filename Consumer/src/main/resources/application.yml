@@ -30,8 +30,3 @@ logging:
     org.hibernate.type.descriptor.sql.BasicBinder: off
     org.springframework.security.web: DEBUG
 
-
-yookassa:
-  shopId: 1107575
-  shopKey: test_1MkcIonqR8EHRfdzfRfFAcEdohT1LFUQlrDzwtWg_FI
-

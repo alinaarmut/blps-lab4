@@ -1,10 +1,8 @@
 package org.example.service.TransactionService;
 
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
 import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.PaymentDTO;
 import org.example.entity.enums_status.BookingStatus;
@@ -16,16 +14,9 @@ import org.example.entity.secondary.Offer;
 import org.example.repository.primary.BookingRepository;
 import org.example.repository.primary.PaymentRepository;
 import org.example.repository.secondary.OfferRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.TransactionStatus;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.DefaultTransactionDefinition;
 
-import java.math.BigDecimal;
-import java.time.Duration;
+import org.springframework.stereotype.Service;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -37,7 +28,7 @@ public class PaymentTransactionService {
     private final OfferRepository offerRepository;
     private final BookingRepository bookingRepository;
     public PaymentDTO savePayment(Long bookingId, UUID paymentId, Double amount) {
-        Booking booking = bookingRepository.findById(bookingId)
+        bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new IllegalArgumentException("Бронирование не найдено"));
 
         Payment payment = new Payment();

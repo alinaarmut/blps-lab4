@@ -2,6 +2,8 @@ package org.example.service;
 
 
 import jakarta.annotation.Resource;
+
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.transaction.UserTransaction;
@@ -10,55 +12,29 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.entity.primary.Ad;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
-
-
+import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.PersistenceContext;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@Transactional(transactionManager = "primaryTransactionManager")
 public class AdService {
 
-    @Resource
-    private UserTransaction userTransaction;
-    private final EntityManagerFactory primaryEntityManagerFactory;
-    private final PlatformTransactionManager transactionManager;
+    @PersistenceContext
+    private EntityManager primaryEm;
 
-public Ad createAd(String title, String description, Double pricePerNight) {
-    EntityManager primaryEm = primaryEntityManagerFactory.createEntityManager();
-    var status = transactionManager.getTransaction(null);
-    try {
-        log.info("Начинаем транзакцию");
-        log.info("Транзакция начата, статус: {}", userTransaction.getStatus());
-
-
-       primaryEm.joinTransaction();
-
-        log.info("Создание объявления с параметрами: title={}, description={}, pricePerNight={}", title, description, pricePerNight);
+    public Ad createAd(String title, String description, Double pricePerNight) {
+        log.info("Создание объявления: title={}", title);
 
         Ad ad = new Ad();
         ad.setTitle(title);
         ad.setDescription(description);
         ad.setPricePerNight(pricePerNight);
 
+
         primaryEm.persist(ad);
 
-        transactionManager.commit(status);
-
-        log.info("Транзакция успешно зафиксирована, id: {}", ad.getId());
-
+        log.info("Объявление создано, id: {}", ad.getId());
         return ad;
-
-    } catch (Exception e) {
-        log.error("Ошибка при создании объявления: {}", e.getMessage(), e);
-        try {
-            transactionManager.rollback(status);
-        } catch (Exception rollbackEx) {
-            log.error("Ошибка при откате транзакции", rollbackEx);
-        }
-        throw new RuntimeException("Ошибка при создании объявления", e);
-    } finally {
-        primaryEm.close();
-
     }
-}
-
 }

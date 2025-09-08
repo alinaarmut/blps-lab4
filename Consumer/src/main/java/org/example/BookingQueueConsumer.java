@@ -18,13 +18,19 @@ public class BookingQueueConsumer {
         log.info("Message received: {}", message);
 
         try {
-            emailService.sendBookingNotification(
-                    "alina.armun@gmail.com",
-                    message.getBookingId().toString(),
-                    message.getTitle(),
-                    message.getDescription()
-            );
+            switch(message.getStatus()) {
+                case NEW -> emailService.sendBookingNotification(
+                        "alina.armun@gmail.com",
+                        message.getBookingId().toString(),
+                        message.getTitle(),
+                        message.getDescription()
+                );
+                case CANCEL -> emailService.sendBookingCancellation(
+                        "alina.armun@gmail.com",
+                        message.getBookingId().toString()
 
+                );
+            }
         } catch (Exception e) {
             log.error("Ошибка при отправке уведомления", e);
         }

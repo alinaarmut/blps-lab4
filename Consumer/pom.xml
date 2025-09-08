@@ -33,21 +33,7 @@
             <version>2.0.0</version>
             <scope>provided</scope>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>org.springframework</groupId>-->
-<!--            <artifactId>spring-jca</artifactId>-->
-<!--            <version>2.0.8</version>-->
-<!--            <exclusions>-->
-<!--            <exclusion>-->
-<!--                <groupId>commons-logging</groupId>-->
-<!--                <artifactId>commons-logging</artifactId>-->
-<!--            </exclusion>-->
-<!--            <exclusion>-->
-<!--                <groupId>org.springframework.boot</groupId>-->
-<!--                <artifactId>spring-boot-starter-logging</artifactId>-->
-<!--            </exclusion>-->
-<!--            </exclusions>-->
-<!--        </dependency>-->
+
         <dependency>
             <groupId>space.dynomake</groupId>
             <artifactId>yookassa-java-sdk</artifactId>
@@ -202,6 +188,13 @@
                 <artifactId>jakarta.servlet-api</artifactId>
                 <scope>provided</scope>
             </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.10.2</version>
+            <scope>compile</scope>
+        </dependency>
+
 
     </dependencies>
     <build>
@@ -221,5 +214,17 @@
         </plugins>
     </build>
 
+    <pluginRepositories>
+        <pluginRepository>
+            <id>central</id>
+            <url>https://repo.maven.apache.org/maven2</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
 
 </project>

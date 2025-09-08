@@ -4,7 +4,6 @@ import org.example.service.ScheduledTasks;
 import org.quartz.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.scheduling.config.ScheduledTask;
 
 @Configuration
 public class QuartzSchedulerConfig {

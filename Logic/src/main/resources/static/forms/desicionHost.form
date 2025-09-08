@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "label": "Решение по заявке бронироваия",
+      "values": [
+        {
+          "label": "Принять",
+          "value": "accept"
+        },
+        {
+          "label": "Отклонить",
+          "value": "reject"
+        }
+      ],
+      "type": "select",
+      "id": "Field_1sqwu2s",
+      "key": "decision",
+      "defaultValue": "reject"
+    }
+  ],
+  "schemaVersion": 19,
+  "type": "default",
+  "id": "Form_1tivcv2",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.38.1"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0"
+}

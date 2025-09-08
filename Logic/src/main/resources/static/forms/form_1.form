@@ -1,0 +1,42 @@
+{
+  "components": [
+    {
+      "label": "username",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_057zaye",
+        "columns": null
+      },
+      "id": "Field_135glip",
+      "key": "textfield_ytk48"
+    },
+    {
+      "label": "password",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0wgeov6",
+        "columns": null
+      },
+      "id": "Field_0x18aji",
+      "key": "textfield_e6tsyc"
+    },
+    {
+      "text": "# Добро пожаловать!",
+      "type": "text",
+      "layout": {
+        "row": "Row_183r5u3",
+        "columns": null
+      },
+      "id": "Field_1ijdfg2"
+    }
+  ],
+  "type": "default",
+  "id": "Form_login",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.38.1"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 19
+}
